@@ -1,0 +1,90 @@
+{
+    "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+    "name": "Flex/Lex",
+    "scopeName": "source.flex",
+    "patterns": [
+        {
+            "include": "#c_cpp_blocks"
+        },
+        {
+            "include": "#flex_directives"
+        },
+        {
+            "include": "#flex_definitions"
+        },
+        {
+            "include": "#flex_rule_patterns"
+        },
+        {
+            "include": "#fallback_cpp_for_rules_and_footer"
+        }
+    ],
+    "repository": {
+        "c_cpp_blocks": {
+            "begin": "^%\\{",
+            "end": "^%\\}",
+            "beginCaptures": {
+                "0": { "name": "keyword.control.directive.flex" }
+            },
+            "endCaptures": {
+                "0": { "name": "keyword.control.directive.flex" }
+            },
+            "patterns": [
+                {
+                    "comment": "魔法指令：直接嵌入官方的 C++ 语法引擎",
+                    "include": "source.cpp"
+                }
+            ]
+        },
+        "flex_directives": {
+            "patterns": [
+                {
+                    "match": "^%%",
+                    "name": "keyword.control.directive.flex"
+                },
+                {
+                    "match": "^(%option)\\s+(.*)$",
+                    "captures": {
+                        "1": { "name": "keyword.control.directive.flex" },
+                        "2": { "name": "variable.parameter.flex" }
+                    }
+                },
+                {
+                    "match": "<<EOF>>",
+                    "name": "constant.language.eof.flex"
+                }
+            ]
+        },
+        "flex_definitions": {
+            "comment": "匹配第一部分的宏定义，例如: id [a-zA-Z]*",
+            "match": "^([a-zA-Z_][a-zA-Z0-9_]*)\\s+(.+)$",
+            "captures": {
+                "1": { "name": "entity.name.type.flex" },
+                "2": { "name": "string.regexp.flex" }
+            }
+        },
+        "flex_rule_patterns": {
+            "comment": "匹配第二部分的规则，例如: {id} 或者 \"+\"",
+            "patterns": [
+                {
+                    "match": "\\{([a-zA-Z_][a-zA-Z0-9_]*)\\}",
+                    "captures": {
+                        "0": { "name": "entity.name.type.flex" }
+                    }
+                },
+                {
+                    "match": "\"[^\"]*\"",
+                    "name": "string.quoted.double.flex"
+                }
+            ]
+        },
+        "fallback_cpp_for_rules_and_footer": {
+            "comment": "捕获文件末尾的 C++ 函数 (如 void driver::scan_begin) 和动作代码",
+            "patterns": [
+                {
+                    "include": "source.cpp"
+                }
+            ]
+        }
+    }
+}

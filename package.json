@@ -1,0 +1,30 @@
+{
+  "name": "my-flex-support",
+  "displayName": "my-flex-support",
+  "description": "provide syntax highlight for flex",
+  "version": "0.0.1",
+  "license":"MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/your-repo-name.git"
+  },
+  "engines": {
+    "vscode": "^1.115.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [{
+      "id": "flex",
+      "aliases": ["flex", "flex"],
+      "extensions": [".l"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "flex",
+      "scopeName": "source.flex",
+      "path": "./syntaxes/flex.tmLanguage.json"
+    }]
+  }
+}
